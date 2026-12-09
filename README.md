@@ -24,7 +24,7 @@ This repository contains my solutions to coding problems from various platforms.
 
 | Platform | Problems Solved |
 |----------|----------------:|
-| LeetCode | 90+ |
+| LeetCode | 300+ |
 | GeeksforGeeks | Updating... |
 
 ---
