@@ -1,16 +1,21 @@
 class Solution {
     public int rob(int[] nums) {
-        int prev = nums[0];
-        int prev2 = 0;
+        int[] dp = new int[nums.length];
+        Arrays.fill(dp, -1);
 
-        for (int i = 1; i < nums.length; i++) {
-            int take = nums[i] + prev2;
-            int notTake = prev;
-            int current = Math.max(take, notTake);
+        return solve(nums, dp, nums.length-1);
+    }
+    public int solve(int[] nums, int[]dp, int n)
+    {
+        if(n == 0) return nums[n];
+        if(n < 0) return 0;
 
-            prev2 = prev;
-            prev = current;
-        }
-        return prev;
+        if(dp[n] != -1) return dp[n];
+
+        int pick = nums[n] + solve(nums, dp, n-2);
+
+        int notpick = 0 + solve(nums, dp, n-1);
+
+        return dp[n] = Math.max(pick, notpick);
     }
 }
